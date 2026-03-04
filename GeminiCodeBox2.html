@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Style Codebox</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f4f4f9;
+            display: flex;
+            justify-content: center;
+            padding-top: 50px;
+        }
+
+        /* The Container */
+        .code-container {
+            width: 90%;
+            max-width: 800px;
+            background-color: #0d1117; /* Dark GitHub/AI style grey */
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        /* The Header Bar */
+        .code-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 16px;
+            background-color: #161b22;
+            color: #d1d5db;
+            font-size: 12px;
+            border-bottom: 1px solid #30363d;
+        }
+
+        .copy-button {
+            background: transparent;
+            border: 1px solid #30363d;
+            color: #d1d5db;
+            padding: 4px 8px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .copy-button:hover {
+            background: #30363d;
+        }
+
+        /* The Content Area */
+        pre {
+            margin: 0;
+            padding: 20px;
+            overflow-x: auto;
+        }
+
+        code {
+            font-family: 'Fira Code', 'Cascadia Code', 'Source Code Pro', monospace;
+            color: #e6edf3;
+            line-height: 1.5;
+            font-size: 14px;
+        }
+
+        /* Simple Syntax Highlighting Colors */
+        .keyword { color: #ff7b72; }
+        .function { color: #d2a8ff; }
+        .string { color: #a5d6ff; }
+        .comment { color: #8b949e; }
+    </style>
+</head>
+<body>
+
+<div class="code-container">
+    <div class="code-header">
+        <span>html</span>
+        <button class="copy-button" onclick="copyCode()">Copy code</button>
+    </div>
+    <pre><code id="code-block"><span class="comment">&lt;!-- Example of a styled code snippet --&gt;</span>
+<span class="keyword">&lt;div</span> <span class="function">class</span>=<span class="string">"hello-world"</span><span class="keyword">&gt;</span>
+    Hello, World!
+<span class="keyword">&lt;/div&gt;</span></code></pre>
+</div>
+
+<script>
+    function copyCode() {
+        const code = document.getElementById('code-block').innerText;
+        navigator.clipboard.writeText(code).then(() => {
+            const btn = document.querySelector('.copy-button');
+            btn.innerText = 'Copied!';
+            setTimeout(() => btn.innerText = 'Copy code', 2000);
+        });
+    }
+</script>
+
+</body>
+</html>
